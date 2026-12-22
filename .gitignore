@@ -26,10 +26,6 @@
 .idea/
 .vscode/
 crashlytics-build.properties
-# 由菜单 YanLan → 一键生成 产生的资源，可随时重新生成
-# （如果想把生成的场景/预制体也提交，删掉下面三行）
-/Assets/YanLanGame/Generated/
-/Assets/YanLanGame/Generated.meta
 # Python
 __pycache__/
 *.pyc

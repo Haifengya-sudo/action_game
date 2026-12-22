@@ -55,6 +55,7 @@ namespace YanLanGame.EditorTools
                 EditorUtility.DisplayProgressBar("YanLan", "准备资源…", 0.05f);
                 EnsureFolder(GenDir); EnsureFolder(PrefabDir); EnsureFolder(SceneDir);
 
+                ProjectBootstrap.EnsureUrp();
                 litShader = Shader.Find("Universal Render Pipeline/Lit");
                 urp = litShader != null && GraphicsSettings.defaultRenderPipeline != null;
                 if (!urp) litShader = Shader.Find("Standard");
