@@ -1,0 +1,80 @@
+# 燕岚·影斗 —— 云端打包 Windows 版（GameCI）
+# 只能手动触发：GitHub 仓库页面 → Actions → "Build YanLan (Windows)" → Run workflow
+# 推送代码不会触发，不会消耗 Actions 额度。
+#
+# 运行前需要在 Settings → Secrets and variables → Actions 里添加：
+#   UNITY_LICENSE   Unity_lic.ulf 文件的全部内容
+#   UNITY_EMAIL     Unity 账号邮箱
+#   UNITY_PASSWORD  Unity 账号密码
+name: Build YanLan (Windows)
+
+on:
+  workflow_dispatch:
+    inputs:
+      commitGenerated:
+        description: "把云端生成的工程文件（ProjectSettings、.meta、场景、预制体）提交回仓库"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-windows
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build StandaloneWindows64
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          lfs: false
+
+      - name: Cache Library
+        uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-Win64-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: |
+            Library-Win64-
+
+      - name: Build with Unity
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          targetPlatform: StandaloneWindows64
+          unityVersion: auto
+          buildName: YanLanShadowDuel
+          buildMethod: YanLanGame.EditorTools.CIBuild.BuildWindows
+          customParameters: -yanlanOutput build/StandaloneWindows64/YanLanShadowDuel.exe
+          versioning: Semantic
+
+      - name: Upload game
+        uses: actions/upload-artifact@v4
+        with:
+          name: YanLanShadowDuel-Windows
+          path: build/StandaloneWindows64
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Commit generated project files
+        if: ${{ inputs.commitGenerated }}
+        run: |
+          sudo chown -R "$(id -u):$(id -g)" .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A Assets ProjectSettings Packages
+          if git diff --cached --quiet; then
+            echo "没有需要提交的生成文件。"
+          else
+            git commit -m "chore: add Unity-generated project files [skip ci]"
+            git push
+          fi

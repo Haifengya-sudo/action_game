@@ -46,9 +46,12 @@ namespace YanLanGame.EditorTools
         };
 
         [MenuItem("YanLan/一键生成竞技场场景 (Build Arena Scene)", priority = 0)]
-        public static void BuildAll()
+        public static void BuildAllMenu() { BuildAll(true); }
+
+        /// <summary>生成全部资源与场景。interactive=false 用于命令行 / CI（不弹窗）。返回场景路径，失败返回 null。</summary>
+        public static string BuildAll(bool interactive)
         {
-            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            if (interactive && !Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return null;
 
             try
             {
@@ -63,8 +66,10 @@ namespace YanLanGame.EditorTools
                 string fbxPath = FindModelPath();
                 if (fbxPath == null)
                 {
-                    EditorUtility.DisplayDialog("YanLan", "找不到 YanLan_Unity.fbx。请把模型放进 Assets/YanLanGame/Models/。", "好");
-                    return;
+                    const string msg = "找不到 YanLan_Unity.fbx。请把模型放进 Assets/YanLanGame/Models/。";
+                    if (interactive && !Application.isBatchMode) EditorUtility.DisplayDialog("YanLan", msg, "好");
+                    Debug.LogError("[YanLan] " + msg);
+                    return null;
                 }
                 ConfigureImporter(fbxPath);
                 var modelAsset = AssetDatabase.LoadAssetAtPath<GameObject>(fbxPath);
@@ -125,6 +130,7 @@ namespace YanLanGame.EditorTools
                 Selection.activeGameObject = player;
                 SceneView.lastActiveSceneView?.FrameSelected();
                 Debug.Log($"[YanLan] 场景已生成：{ScenePath}（渲染管线：{(urp ? "URP" : "Built-in")}）。点击 Play 开始游戏。");
+                return ScenePath;
             }
             finally
             {
@@ -135,7 +141,7 @@ namespace YanLanGame.EditorTools
         [MenuItem("YanLan/打开竞技场场景 (Open Arena)", priority = 1)]
         public static void OpenScene()
         {
-            if (!System.IO.File.Exists(ScenePath)) { BuildAll(); return; }
+            if (!System.IO.File.Exists(ScenePath)) { BuildAll(true); return; }
             if (EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) EditorSceneManager.OpenScene(ScenePath);
         }
 
