@@ -39,7 +39,8 @@ namespace YanLanGame
         bool wasGrounded = true;
         Vector3 knock;
 
-        AttackDef jab, cross, spin, heavy, special, current;
+        AttackDef jab, cross, spin, heavy, special, airPunch, flyKick, current;
+        bool airPunchUsed, airKickUsed;   // 每次跳跃各能用一次
         AttackDef[] chain;
         int comboStep;
         HitScanner scanner;
@@ -79,6 +80,8 @@ namespace YanLanGame
             spin = new AttackDef { name = "回旋踢", clip = PoseLibrary.SpinKick, damage = 16, knockback = 7f, radius = 0.7f, hitStop = 0.085f, shake = 0.35f, lungeSpeed = 2.5f, lungeStart = 0.08f, lungeEnd = 0.3f, energyGain = 12 };
             heavy = new AttackDef { name = "崩掌", clip = PoseLibrary.HeavyPalm, damage = 24, knockback = 10f, heavy = true, radius = 0.65f, hitStop = 0.12f, shake = 0.55f, lungeSpeed = 7.5f, lungeStart = 0.3f, lungeEnd = 0.46f, energyGain = 14 };
             special = new AttackDef { name = "燕旋风", clip = PoseLibrary.Whirlwind, damage = 13, knockback = 7f, heavy = true, aoeRadius = 2.7f, hitStop = 0.05f, shake = 0.4f, lungeSpeed = 1.5f, lungeStart = 0.2f, lungeEnd = 0.75f, energyGain = 0 };
+            airPunch = new AttackDef { name = "飞拳", clip = PoseLibrary.AirPunch, damage = 10, knockback = 4f, radius = 0.55f, hitStop = 0.06f, shake = 0.22f, lungeSpeed = 4.5f, lungeEnd = 0.24f, energyGain = 9, air = true, hop = 2.5f };
+            flyKick = new AttackDef { name = "飞脚", clip = PoseLibrary.FlyingKick, damage = 18, knockback = 9f, heavy = true, radius = 0.75f, hitStop = 0.1f, shake = 0.45f, lungeSpeed = 9f, lungeStart = 0.1f, lungeEnd = 0.52f, energyGain = 14, air = true, hop = 3f };
             chain = new[] { jab, cross, spin };
         }
 
@@ -178,7 +181,7 @@ namespace YanLanGame
             if (state != State.Frozen && state != State.Dead && state != State.Victory) PollButtons();
 
             bool grounded = cc.isGrounded;
-            if (grounded) lastGrounded = Time.time;
+            if (grounded) { lastGrounded = Time.time; if (state != State.Attack) airPunchUsed = airKickUsed = false; }
             if (grounded && !wasGrounded && vy < -6f) { FX.Dust(transform.position, 6); ProceduralAudio.Play(Sfx.Land, 0.6f); }
             wasGrounded = grounded;
 
@@ -241,7 +244,13 @@ namespace YanLanGame
                 return;
             }
             if (Has(dodgeBuf) && Time.time >= dodgeReadyAt && canGround) { dodgeBuf = -9f; StartDodge(wish); return; }
-            if (!canGround) return;
+            if (!grounded)
+            {
+                // 空中：左键飞拳 / 右键飞脚（每次跳跃各一次）
+                if (!airPunchUsed && Take(ref lightBuf)) { airPunchUsed = true; StartAttack(airPunch, wish); }
+                else if (!airKickUsed && Take(ref heavyBuf)) { airKickUsed = true; StartAttack(flyKick, wish); }
+                return;
+            }
             if (Has(specialBuf) && Energy >= maxEnergy) { specialBuf = -9f; StartSpecial(); return; }
             if (Take(ref heavyBuf)) { StartAttack(heavy, wish); return; }
             if (Take(ref lightBuf)) { comboStep = 0; StartAttack(chain[0], wish); }
@@ -255,6 +264,7 @@ namespace YanLanGame
             whooshPlayed = false;
             rearmAt = 0f;
             velocity *= 0.3f;
+            if (atk.air) vy = Mathf.Max(vy, atk.hop);
             aimTarget = FindAimTarget(wish);
             if (aimTarget == null && wish.sqrMagnitude > 0.01f) transform.rotation = Quaternion.LookRotation(wish);
             rig.Play(atk.clip, atk.speed, 0.05f);
@@ -341,6 +351,24 @@ namespace YanLanGame
                         ComboTimer = 2.2f;
                     }
                 }
+            }
+
+            // 空中招式：落地即收招；飞拳可以接飞脚
+            if (current.air)
+            {
+                bool onGround = cc.isGrounded;
+                if (onGround && t > 0.12f)
+                {
+                    if (current == flyKick) { FX.Dust(transform.position, 12); ThirdPersonCamera.Shake(0.2f); ProceduralAudio.Play(Sfx.Land, 0.9f); }
+                    SetTrails(false); rig.Stop(0.08f); state = State.Free; comboStep = 0;
+                    return;
+                }
+                if (rig.PastCancel && current == airPunch && !airKickUsed && !onGround && Take(ref heavyBuf))
+                {
+                    airKickUsed = true; StartAttack(flyKick, wish); return;
+                }
+                if (!rig.IsPlaying(current.clip)) { SetTrails(false); state = State.Free; }
+                return;
             }
 
             // 取消 / 连段

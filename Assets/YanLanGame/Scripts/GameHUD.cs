@@ -69,7 +69,7 @@ namespace YanLanGame
             bannerSub = Label(bannerRT, "", 32, Jade, TextAnchor.MiddleCenter, new Vector2(0, -55), new Vector2(1400, 50), new Vector2(0.5f, 0.5f), Vector2.zero, center: true);
 
             // 左下：操作说明
-            help = Label(root, "WASD 移动   鼠标 视角   左键/J 连击   右键/K 崩掌   Shift/L 翻滚   空格 跳跃   Q 燕旋风   Esc 暂停",
+            help = Label(root, "WASD 移动   鼠标 视角   左键/J 连击   右键/K 崩掌   Shift/L 翻滚   空格 跳跃（空中：左键飞拳 / 右键飞脚）   Q 燕旋风   Esc 暂停",
                 20, new Color(Paper.r, Paper.g, Paper.b, 0.75f), TextAnchor.LowerLeft, Vector2.zero, new Vector2(1500, 40), new Vector2(0, 0), new Vector2(40, 30), pivot: new Vector2(0, 0));
 
             // 面板

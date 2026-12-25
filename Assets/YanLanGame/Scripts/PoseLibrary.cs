@@ -165,5 +165,25 @@ namespace YanLanGame
                 0f, 28f, 0f, 6f, -8f, 0f, 4f, -8f, 0f, 4f, -6f, 0f, -6f, -3f, 0f, -6f, -3f, 0f, 0f, 0f, 0f, -50f, 0f, 58f, 0f, 128f, 0f, 0f, 0f, -10f, 0f, 0f, 0f, -28f, 0f, -66f, 0f, -138f, 0f, 0f, 0f, 10f, -30f, 0f, -6f, 38f, 0f, 0f, -7.2f, 0f, 0f, 0f, 0f, 0f, 14f, 0f, 10f, 30f, 0f, 0f, -39.6f, 0f, 0f, 0f, 0f, 0f },
             new float[] { 0f, -0.07f, 0f, 0f, -0.18f, -0.15f, 0f, -0.18f, -0.15f, 0f, -0.07f, 0f },
             -1f, -1f, -1f, -1f, -1f, "", false);
+        public static readonly ProcClip AirPunch = new ProcClip("AirPunch", 0.44f, false, true,
+            new float[] { 0f, 0.08f, 0.13f, 0.24f, 0.44f },
+            new float[] {
+                0f, 0f, 0f, 8f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, -6f, 0f, 0f, 0f, 0f, 0f, -20f, 0f, 45f, 0f, 70f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 10f, 0f, -50f, 0f, -70f, 0f, 0f, 0f, 0f, -60f, 0f, -4f, 85f, 0f, 0f, -22.5f, 0f, 0f, 0f, 0f, 0f, 10f, 0f, 4f, 55f, 0f, 0f, -58.5f, 0f, 0f, 0f, 0f, 0f,
+                0f, 30f, 0f, 6f, 0f, 0f, 0f, 12f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, -6f, -30f, 0f, 0f, 0f, 0f, -40f, 0f, 62f, 0f, 130f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 35f, 0f, -62f, 0f, 100f, 0f, 0f, 0f, 0f, -60f, 0f, -4f, 85f, 0f, 0f, -22.5f, 0f, 0f, 0f, 0f, 0f, 10f, 0f, 4f, 55f, 0f, 0f, -58.5f, 0f, 0f, 0f, 0f, 0f,
+                0f, -18f, 0f, 16f, 0f, 0f, 4f, -10f, 0f, 2f, -6f, 0f, 0f, 0f, 0f, -12f, 26f, 0f, 0f, 0f, 0f, -40f, 0f, 62f, 0f, 135f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, -6f, -80f, -6f, 0f, -6f, 0f, 0f, 0f, 0f, -70f, 0f, -4f, 95f, 0f, 0f, -22.5f, 0f, 0f, 0f, 0f, 0f, 20f, 0f, 4f, 60f, 0f, 0f, -72f, 0f, 0f, 0f, 0f, 0f,
+                0f, -18f, 0f, 16f, 0f, 0f, 4f, -10f, 0f, 2f, -6f, 0f, 0f, 0f, 0f, -12f, 26f, 0f, 0f, 0f, 0f, -40f, 0f, 62f, 0f, 135f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, -6f, -80f, -6f, 0f, -6f, 0f, 0f, 0f, 0f, -70f, 0f, -4f, 95f, 0f, 0f, -22.5f, 0f, 0f, 0f, 0f, 0f, 20f, 0f, 4f, 60f, 0f, 0f, -72f, 0f, 0f, 0f, 0f, 0f,
+                0f, 0f, 0f, 8f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, -6f, 0f, 0f, 0f, 0f, 0f, -20f, 0f, 45f, 0f, 70f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 10f, 0f, -50f, 0f, -70f, 0f, 0f, 0f, 0f, -60f, 0f, -4f, 85f, 0f, 0f, -22.5f, 0f, 0f, 0f, 0f, 0f, 10f, 0f, 4f, 55f, 0f, 0f, -58.5f, 0f, 0f, 0f, 0f, 0f },
+            new float[] { 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f },
+            0.11f, 0.24f, 0.28f, -1f, -1f, "RightHand", false);
+        public static readonly ProcClip FlyingKick = new ProcClip("FlyingKick", 0.62f, false, true,
+            new float[] { 0f, 0.1f, 0.17f, 0.5f, 0.62f },
+            new float[] {
+                0f, 0f, 0f, 8f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, -6f, 0f, 0f, 0f, 0f, 0f, -20f, 0f, 45f, 0f, 70f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 10f, 0f, -50f, 0f, -70f, 0f, 0f, 0f, 0f, -60f, 0f, -4f, 85f, 0f, 0f, -22.5f, 0f, 0f, 0f, 0f, 0f, 10f, 0f, 4f, 55f, 0f, 0f, -58.5f, 0f, 0f, 0f, 0f, 0f,
+                0f, 0f, 0f, 10f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, -8f, 0f, 0f, 0f, 0f, 0f, -45f, 0f, 58f, 0f, 125f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, -30f, 0f, -66f, 0f, -135f, 0f, 0f, 0f, 0f, -25f, 0f, -6f, 70f, 0f, 0f, -30f, 0f, 0f, 0f, 0f, 0f, -95f, 0f, 6f, 125f, 0f, 0f, -20f, 0f, 0f, 0f, 0f, 0f,
+                -12f, -25f, 0f, -10f, 0f, 0f, -6f, 10f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 8f, 15f, 0f, 0f, 0f, 0f, -55f, 0f, 50f, 0f, 110f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 40f, 0f, -55f, 0f, -30f, 0f, 0f, 0f, 0f, 25f, 0f, -6f, 95f, 0f, 0f, -20f, 0f, 0f, 0f, 0f, 0f, -80f, 0f, 4f, 4f, 0f, 0f, 35f, 0f, 0f, 0f, 0f, 0f,
+                -12f, -25f, 0f, -10f, 0f, 0f, -6f, 10f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 8f, 15f, 0f, 0f, 0f, 0f, -55f, 0f, 50f, 0f, 110f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 40f, 0f, -55f, 0f, -30f, 0f, 0f, 0f, 0f, 25f, 0f, -6f, 95f, 0f, 0f, -20f, 0f, 0f, 0f, 0f, 0f, -80f, 0f, 4f, 4f, 0f, 0f, 35f, 0f, 0f, 0f, 0f, 0f,
+                0f, 0f, 0f, 8f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, -6f, 0f, 0f, 0f, 0f, 0f, -20f, 0f, 45f, 0f, 70f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 10f, 0f, -50f, 0f, -70f, 0f, 0f, 0f, 0f, -60f, 0f, -4f, 85f, 0f, 0f, -22.5f, 0f, 0f, 0f, 0f, 0f, 10f, 0f, 4f, 55f, 0f, 0f, -58.5f, 0f, 0f, 0f, 0f, 0f },
+            new float[] { 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f },
+            0.15f, 0.52f, 0.56f, -1f, -1f, "RightFoot", false);
     }
 }

@@ -168,6 +168,31 @@ kb=Clip('Knockback',0.6)
 k1=STANCE.c().hip(0,-0.18,-0.15).t('Spine',-30).t('Chest',-15).t('Head',-25).LR('UpperArm',30,0,30).LR('LowerArm',0,40)
 kb.k(0,STANCE).k(0.08,k1).k(0.35,k1).k(0.6,STANCE)
 
+
+# ---------- air attacks ----------
+# 飞拳：空中前冲右直拳
+ap=Clip('AirPunch',0.44,ev={'hit':(0.11,0.24),'cancel':0.28,'bone':'RightHand'})
+a0=pa.c()
+a1=pa.c().t('Hips',0,30,0).t('Spine',6).t('Chest',0,12).t('Head',-6,-30)
+a1.R('UpperArm',35,0,62).R('LowerArm',0,-100,0)
+a1.L('UpperArm',-40,0,62).L('LowerArm',0,130,0)
+a2=pa.c().t('Hips',0,-18,0).t('Spine',16).t('Chest',4,-10).t('UpperChest',2,-6).t('Head',-12,26)
+a2.R('UpperArm',-6,80,6).R('LowerArm',0,6,0).R('Hand',0,0,0)
+a2.L('UpperArm',-40,0,62).L('LowerArm',0,135,0)
+legs(a2,-70,95,20,60)
+ap.k(0,a0).k(0.08,a1).k(0.13,a2).k(0.24,a2).k(0.44,a0)
+# 飞脚：右腿前伸的俯冲飞踢
+fk=Clip('FlyingKick',0.62,ev={'hit':(0.15,0.52),'cancel':0.56,'bone':'RightFoot'})
+k1=pa.c().t('Spine',10).t('Head',-8)
+k1.R('UpperLeg',-95,0,-6).R('LowerLeg',125).R('Foot',-20)
+k1.L('UpperLeg',-25,0,-6).L('LowerLeg',70).L('Foot',-30)
+k1.L('UpperArm',-45,0,58).L('LowerArm',0,125,0).R('UpperArm',-30,0,66).R('LowerArm',0,135,0)
+k2=P(ARMS_DOWN).t('Hips',-12,-25,0).t('Spine',-10).t('Chest',-6,10).t('Head',8,15)
+k2.R('UpperLeg',-80,0,-4).R('LowerLeg',4).R('Foot',35)
+k2.L('UpperLeg',25,0,-6).L('LowerLeg',95).L('Foot',-20)
+k2.L('UpperArm',-55,0,50).L('LowerArm',0,110,0).R('UpperArm',40,0,55).R('LowerArm',0,30,0)
+fk.k(0,pa).k(0.1,k1).k(0.17,k2).k(0.5,k2).k(0.62,pa)
+
 def sample(clip,t):
     ks=clip.keys
     if clip.loop: t=t%clip.dur

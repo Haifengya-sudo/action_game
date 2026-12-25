@@ -19,6 +19,8 @@ namespace YanLanGame
         public float lungeStart = 0f, lungeEnd = 0.15f;
         public float energyGain = 8f;
         public float speed = 1f;           // 动作播放速度
+        public bool air;                   // 空中招式（飞拳 / 飞脚）
+        public float hop;                  // 空中出招时给的向上速度（滞空感）
     }
 
     /// <summary>判定：在判定窗口内每帧用球体检测（从上一帧位置扫到当前位置），同一招对同一目标只命中一次。</summary>
