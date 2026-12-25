@@ -488,7 +488,16 @@ namespace YanLanGame.EditorTools
                 var pos = Quaternion.Euler(0, a, 0) * Vector3.forward * R(13f, 16.5f);
                 pos.y = R(-14f, -2f);
                 float s = R(2f, 5f);
-                Prim(PrimitiveType.Cube, "Cliff Rock", backdrop, pos, new Vector3(s, s * R(1f, 2.2f), s), rock, Quaternion.Euler(R(0, 40), R(0, 360), R(0, 40)), false);
+                var cliffRock = Prim(PrimitiveType.Cube, "Cliff Rock", backdrop, pos, new Vector3(s, s * R(1f, 2.2f), s), rock, Quaternion.Euler(R(0, 40), R(0, 360), R(0, 40)), true);
+                var rockRenderer = cliffRock.GetComponent<Renderer>();
+                if (rockRenderer.bounds.max.y > 0.05f)
+                {
+                    // 露出擂台地面的岩石会形成斜坡：保留碰撞体，角色（CharacterController，坡度上限 50°）可以走上去
+                    cliffRock.name = "Cliff Rock (可攀登斜坡)";
+                    rockRenderer.shadowCastingMode = ShadowCastingMode.On;
+                    rockRenderer.receiveShadows = true;
+                }
+                else Object.DestroyImmediate(cliffRock.GetComponent<Collider>());
             }
         }
 
